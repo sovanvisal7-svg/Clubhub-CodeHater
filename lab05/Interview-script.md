@@ -28,9 +28,8 @@ Interviewer: Lay Pichrattanak · Notes: Siem Khattyavatey, Ouk Sovanvisal · Tim
 
 ## Probing (3 min)
 - "You said *quick*: how many seconds is quick?"
-- Whenever the client uses an adjective (e.g., *"fast"*, *"many"*, *"soon"*), ask for a concrete number (e.g., *"How many seconds is quick?"*).
+
 
 
 ## Wrap-up (2 min)
 - What should we have asked but did not?
-- Summarise the top three needs; agree how to send follow-up questions
