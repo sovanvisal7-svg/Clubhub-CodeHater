@@ -1,8 +1,11 @@
 # Interview script · ITC Club Hub
-Version 0.1 · 2026-10-05 · Team <name>
-Client role(s): club president, organiser
-Goals: 1. ...  2. ...  3. ...
-Interviewer: <PO> · Notes: <name> · Time: <name>
+Version 0.1 · 2026-11-27 · Team CodeHater
+Client role(s): club president, organiser (TA: Ms. Seav Muy)
+Goals:
+1. Understand the current challenges students, club leaders, etc. face while joining ITC ClubHub.
+2. Determine the highest-priority functionalities needed for ClubHub (e.g., event, registration, etc.).
+3. Establish how different roles interact with the platform.
+Interviewer: Lay Pichrattanak · Notes: Siem Khattyavatey, Ouk Sovanvisal · Time: Kheng Daniza · Supporting: Saroeun Mengheng
 
 ## Opening (2 min)
 - Thank the client, explain the purpose, ask permission to take notes
