@@ -11,7 +11,7 @@ Interviewer: <PO> · Notes: <name> · Time: <name>
 1. Walk me through the last event your club organised.
 2. What are the biggest challenges club leaders face when recruiting new members or managing existing ones?
 3. How are club announcements, meetings, and updates currently communicated to students, and where does that process break down?
-4. What difficulties do faculty or staff advisors face when overseeing or approving club activities?
+4. What difficulties do faculty or staff advisors face when overseeing or approving club activities?g
 
 ## Needs (8 min)
 5. What core features must ITC ClubHub have on day one to be useful for both students and club leaders?
