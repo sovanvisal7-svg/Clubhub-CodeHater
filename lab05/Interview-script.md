@@ -25,6 +25,8 @@ Interviewer: Lay Pichrattanak · Notes: Siem Khattyavatey, Ouk Sovanvisal · Tim
 9. How should students search or filter for clubs that match their interests?
 10. What reports or data would be most useful for club leaders and admins to track?
 11. What student personal data do we need to collect during registration, and who is allowed to view it? *(Personal data)*
+12. What devices (phones, laptops) will organisers use during event check-in, and how fast does check-in need to be when a crowd arrives? *(Quality: devices & speed)*
+13. What should happen during event check-in if the campus hall Wi-Fi drops or becomes slow? *(Quality: reliability)*
 
 ## Probing (3 min)
 - "You said *quick*: how many seconds is quick?"
