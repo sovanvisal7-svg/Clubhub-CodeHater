@@ -19,6 +19,9 @@ Interviewer: Lay Pichrattanak · Notes: Siem Khattyavatey, Ouk Sovanvisal · Tim
 6. How should the event creation, promotion, and student registration process work on the platform?
 7. What information should be displayed on an individual club's profile page?
 8. What notification or reminder features would be most helpful for users?
+9. How should students search or filter for clubs that match their interests?
+10. What reports or data would be most useful for club leaders and admins to track?
+11. What student personal data do we need to collect during registration, and who is allowed to view it? *(Personal data)*
 
 ## Probing (3 min)
 - "You said *quick*: how many seconds is quick?"
