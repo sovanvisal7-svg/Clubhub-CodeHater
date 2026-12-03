@@ -2,7 +2,7 @@
 Version 0.1 · 2026-10-05 · Team <name>
 Client role(s): club president, organiser
 Goals: 1. ...  2. ...  3. ...
-Interviewer: <PO> · Notes: <name> · Time: <name>
+Interviewer: <PO> · Notes: <name> · Time: Kheng Daniza
 
 ## Opening (2 min)
 - Thank the client, explain the purpose, ask permission to take notes
