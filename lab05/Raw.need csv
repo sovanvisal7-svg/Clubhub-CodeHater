@@ -1,0 +1,17 @@
+id,stakeholder,need,source,type_guess,notes
+N-01,Student,"Browse a central directory of all active ITC clubs",Q1,F,
+N-02,Student,"Submit a request to join a club directly through the platform",Q1,F,
+N-03,President,"Track active versus inactive club members across the semester",Q2,F,80-100 signups vs ~25 active noted in Q2
+N-04,Student,"View pinned club announcements without messages getting buried in chat",Q3,F,
+N-05,Advisor,"Review and approve club event proposals and room requests online",Q4,F,reduces 4-5 day paper delay
+N-06,Organiser,"Create and publish events with a maximum seat capacity",Q6,F,
+N-07,Organiser,"Restrict registered participant list access to club hub leaders and organisers only",Q6,NF,matches Q6 handwritten note
+N-08,Student,"View club mission, logo, meeting schedule, past photos, and leader contacts on a club profile",Q7,F,
+N-09,Student,"Receive automated event reminders 24 hours and 1 hour before start time",Q8,F,
+N-10,Student,"Search clubs by name and filter by interest category or meeting day",Q9,F,
+N-11,President,"View post-event reports comparing registered count against actual attendance",Q10,F,
+N-12,Admin,"Export semester attendance and membership summaries for student affairs",Q10,F,
+N-13,Organiser,"Collect only name, student ID, department, and ITC email during registration",Q11,NF,no phone numbers or addresses; check Lab 03 conflict
+N-14,Organiser,"Run QR code check-in on standard Android and iOS smartphones",Q12,NF,2-3 organisers scanning at entrance
+N-15,Organiser,"Complete each student QR scan in under 2 seconds during peak arrival",Q12,NF,number probed in Q12
+N-16,Organiser,"Scan and store check-ins offline when hall Wi-Fi drops and auto-sync later",Q13,NF,
