@@ -35,3 +35,4 @@ Interviewer: Lay Pichrattanak · Notes: Siem Khattyavatey, Ouk Sovanvisal · Tim
 
 ## Wrap-up (2 min)
 - What should we have asked but did not?
+- Summarise the top three needs and agree on how to send follow-up questions (team channel or GitHub issue).
