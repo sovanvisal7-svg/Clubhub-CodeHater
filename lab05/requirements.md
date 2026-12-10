@@ -63,3 +63,96 @@ Version 0.1 · 2026-12-06 · Team CodeHater
 | Event ticket payments / fee collection | Out of scope for Release 1; all Release 1 club events are free for ITC students. |
 | In-app real-time group chat | Out of scope for Release 1; clubs continue using Telegram/Messenger for casual chat while Hub handles official announcements. |
 | Age-limit verification (`dateOfBirth`) & user profile avatars (`photo`) | Dropped per Lab-03 data minimization inventory approved by the client. |
+
+
+The system shall omit phone numbers and pseudonymise student IDs in exported attendance reports.
+
+| Priority | Source | Verification |
+|---|---|---|
+| High | Lab-03 | Export inspection |
+
+NFR-12
+
+The system shall encrypt backups using AES-256 and automatically purge backups older than 30 days.
+
+| Priority | Source | Verification |
+|---|---|---|
+| High | Lab-03 | Backup inspection |
+
+### Modifiability Requirements
+
+| ID | Requirement | Priority | Source | Verification |
+|---|---|---|---|---|
+| NFR-13 | Developers shall be able to complete and test a minor feature update within four hours without introducing errors. | Medium | QAS-05 | Change and regression test |
+
+### Portability Requirements
+
+| ID | Requirement | Priority | Source | Verification |
+|---|---|---|---|---|
+| NFR-14 | All core functions shall work on the latest two major versions of Chrome, Firefox, Safari, and Edge on supported desktop and mobile devices. | Medium | QAS-06 | Cross-browser test |
+
+### Design Constraints
+
+| ID | Constraint |
+|---|---|
+| DC-01 | The frontend shall be a Progressive Web App (PWA). |
+| DC-02 | The backend shall use C++20. |
+| DC-03 | CMake shall be used as the build system. |
+| DC-04 | Frontend and backend communication shall use REST APIs. |
+| DC-05 | CSV files shall be used for persistent application data. |
+| DC-06 | Browser-side storage shall support required offline check-in functionality. |
+| DC-07 | The system shall use role-based access control. |
+| DC-08 | The C++ HTTP server framework remains undecided and shall be selected during development. |
+
+## Requirements Verification
+
+Each requirement shall be checked using its listed verification method in Section 3.
+
+The main verification activities are:
+
+- **Functional testing:** Check that each feature works as specified.
+- **Performance testing:** Measure response times and availability.
+- **Security testing:** Check authentication, permissions, and unauthorised access.
+- **Privacy inspection:** Check data collection, retention, masking, and exports.
+- **Usability testing:** Ask first-time users to complete common tasks.
+- **Compatibility testing:** Test supported browsers and devices.
+- **Offline testing:** Check QR check-in and synchronization after reconnection.
+
+A requirement is accepted when its verification test passes its stated criteria.
+
+## Assumptions and Glossary
+
+### Assumptions
+
+- Students have valid ITC accounts.
+- Administrators are responsible for event approval.
+- Club presidents and organisers have assigned permissions.
+- Users may deny browser notification permissions.
+- Internet access is needed for normal online operations.
+- Offline check-in records must synchronize when the device reconnects.
+
+### Data Protection Rules
+
+- Phone numbers are optional and require consent.
+- Telegram handles are optional.
+- Date of birth and student profile photos are not collected in Release 1.
+- Logs must not contain names, emails, or phone numbers.
+- Backups must be encrypted and automatically purged after 30 days.
+- Test data must use mock information rather than production student records.
+- Screenshots in documentation must hide real personal information.
+
+### Glossary
+
+| Term | Meaning |
+|---|---|
+| Pending Approval | Event waiting for administrator approval |
+| Active Member | Student currently recognised as a club member |
+| Check-in | Recording a participant's attendance |
+| Pseudonymisation | Replacing an identifying value with another value |
+| Offline Sync | Sending locally stored records after reconnection |
+| Verification | Checking whether a requirement is satisfied |
+
+---
+
+**End of Document**
+
