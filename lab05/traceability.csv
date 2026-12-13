@@ -1,0 +1,47 @@
+req_id,source,story_ids,design_element,test_name,status
+FR-01,N-01 N-10,-,TBD (Lab-06),ClubDirectory_ListsOnlyActiveClubs,gap
+FR-02,N-10,-,TBD (Lab-06),ClubDirectory_FiltersByNameCategoryAndDay,gap
+FR-03,N-08,-,TBD (Lab-06),ClubProfile_ShowsAllRequiredFields,gap
+FR-04,N-02,-,TBD (Lab-06),MembershipService_AcceptsRequestFromAuthenticatedStudent,gap
+FR-05,N-02,-,TBD (Lab-06),MembershipService_OrganiserApprovesOrRejectsRequest,gap
+FR-06,N-03,-,TBD (Lab-06),MembershipService_PresidentMarksMemberInactive,gap
+FR-07,SRS-0.1,-,TBD (Lab-06),MembershipService_StudentCanLeaveClub,gap
+FR-08,N-04,-,TBD (Lab-06),AnnouncementService_ShowsPinnedFirst,gap
+FR-09,N-04,-,TBD (Lab-06),AnnouncementService_OrganiserPublishesForOwnClub,gap
+FR-10,N-06,US-03,TBD (Lab-06),EventService_CreatesEventWithRequiredFields,planned
+FR-11,N-05,US-03,TBD (Lab-06),EventService_NewEventIsPendingApproval,planned
+FR-12,N-05,-,TBD (Lab-06),EventService_AdminApprovalMakesEventVisible,gap
+FR-13,N-06,US-04,TBD (Lab-06),EventList_ShowsApprovedUpcomingEventsInOrder,planned
+FR-14,N-06 N-13,US-05 US-06,TBD (Lab-06),RegistrationService_AcceptsRegistrationWithRequiredFields,planned
+FR-15,N-13,-,TBD (Lab-06),RegistrationService_RejectsMissingPhone,gap
+FR-16,N-06,US-07,TBD (Lab-06),RegistrationService_RejectsWhenEventFull,planned
+FR-17,N-06,US-08 US-09,TBD (Lab-06),CancellationPolicy_AllowsCancelBeforeStart,planned
+FR-18,N-06,US-08,TBD (Lab-06),RegistrationService_ReleasesSeatOnCancel,planned
+FR-19,N-09,US-10 US-11,TBD (Lab-06),ReminderScheduler_SendsAt24hAnd1hBeforeStart,planned
+FR-20,N-14 N-15,US-12 US-14,TBD (Lab-06),CheckInService_AcceptsRegisteredStudentQr,planned
+FR-21,N-16,US-13,TBD (Lab-06),OfflineQueue_StoresCheckInTimestampsLocally,planned
+FR-22,N-16,US-13,TBD (Lab-06),OfflineQueue_SyncsAfterReconnect,planned
+FR-23,N-03 N-07,-,TBD (Lab-06),MembershipReport_CountsActiveAndInactive,gap
+FR-24,N-11,US-15,TBD (Lab-06),AttendanceReport_ComparesRegisteredWithCheckedIn,planned
+FR-25,N-12,US-15,TBD (Lab-06),AttendanceReport_ExportsCsv,planned
+NFR-01,N-01 QAS-03,-,TBD (Lab-06),-,gap
+NFR-02,N-04 QAS-01,-,TBD (Lab-06),AnnouncementService_RespondsWithin3sAt95thPercentile,gap
+NFR-03,N-10 QAS-02,-,TBD (Lab-06),ClubDirectory_SearchRespondsWithin2sAt95thPercentile,gap
+NFR-04,QAS-01,-,TBD (Lab-06),-,gap
+NFR-05,SRS-0.1,-,TBD (Lab-06),CsvStore_PreservesRecordsAfterReload,gap
+NFR-06,N-07 QAS-04,-,TBD (Lab-06),AccessControl_DeniesAndLogsUnauthorisedAccess,gap
+NFR-07,N-07 Lab-03,US-16,TBD (Lab-06),AccessControl_RestrictsStudentDataByRole,planned
+NFR-08,N-13 C1,-,TBD (Lab-06),StudentValidator_RequiresPhone,gap
+NFR-09,Lab-03 C1,-,TBD (Lab-06),PhoneMask_HidesMiddleDigits,gap
+NFR-10,Lab-03,-,TBD (Lab-06),AccessControl_OnlyAuthorisedRoleSeesFullPhone,gap
+NFR-11,Lab-03,-,TBD (Lab-06),RetentionJob_DeletesPhoneWithin30DaysAfterTerm,gap
+NFR-12,Lab-03,-,TBD (Lab-06),AccessControl_RestrictsTelegramHandle,gap
+NFR-13,Lab-03,-,TBD (Lab-06),RetentionJob_AggregatesAttendanceAfterOneYear,gap
+NFR-14,Lab-03,-,TBD (Lab-06),RetentionJob_AppliesFieldRetentionPeriods,gap
+NFR-15,Lab-03 N-12,US-15,TBD (Lab-06),AttendanceExport_OmitsPhoneAndPseudonymisesStudentId,planned
+NFR-16,Lab-03,-,TBD (Lab-06),Logger_NeverWritesPersonalData,gap
+NFR-17,Lab-03,-,TBD (Lab-06),BackupJob_EncryptsAndPurgesAfter30Days,gap
+NFR-18,Lab-03,-,TBD (Lab-06),TestFixtures_ContainOnlyMockData,gap
+NFR-19,Lab-03,-,TBD (Lab-06),StudentRecord_HasNoDateOfBirthOrPhoto,gap
+NFR-20,QAS-05,-,TBD (Lab-06),-,gap
+NFR-21,QAS-06 N-14,-,TBD (Lab-06),-,gap

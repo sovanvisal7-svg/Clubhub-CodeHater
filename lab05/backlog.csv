@@ -1,0 +1,17 @@
+id,title,role,moscow,points,value,sprint,fr_ids,issue
+US-03,Publish an Event,Club Leader,Must,5,5,2,FR-10 FR-11,#4
+US-04,Browse Upcoming Events,Student,Must,3,5,1,FR-13,#5
+US-05,Register for an Open Event,Student,Must,5,5,1,FR-14,#6
+US-07,Reject Over-Capacity Registration,Student,Must,3,4,1,FR-16,#8
+US-12,Fast Door Check-In,Organiser,Must,5,4,2,FR-20,#10
+US-06,Reject Duplicate Registration,Student,Must,2,3,1,FR-14,#7
+US-08,Cancel Registration Before Deadline,Student,Must,3,3,2,FR-17 FR-18,#9
+US-13,Offline Door Check-In Queue,Organiser,Should,5,4,-,FR-21 FR-22,-
+US-15,Generate Monthly Attendance Report,Administrator,Should,5,3,-,FR-24 FR-25 NFR-15,-
+US-09,Reject Late Cancellation,Student,Should,2,2,2,FR-17,-
+US-14,View Live Door Headcount,Organiser,Should,2,2,-,FR-20,-
+US-16,View Masked Roster for Event,Club Leader,Should,3,2,-,NFR-07,-
+US-10,Opt-In for Reminder Alerts,Student,Could,2,2,-,FR-19,-
+US-11,Withdraw Reminder Consent,Student,Could,1,2,-,FR-19,-
+US-01,Register New Club,Club Leader,Won't,3,2,-,-,-
+US-02,Approve or Reject Club,Administrator,Won't,3,2,-,-,-
