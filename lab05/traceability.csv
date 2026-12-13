@@ -11,11 +11,11 @@ FR-09,N-04,-,TBD (Lab-06),AnnouncementService_OrganiserPublishesForOwnClub,gap
 FR-10,N-06,US-03,TBD (Lab-06),EventService_CreatesEventWithRequiredFields,planned
 FR-11,N-05,US-03,TBD (Lab-06),EventService_NewEventIsPendingApproval,planned
 FR-12,N-05,-,TBD (Lab-06),EventService_AdminApprovalMakesEventVisible,gap
-FR-13,N-06,US-04,TBD (Lab-06),EventList_ShowsApprovedUpcomingEventsInOrder,planned
-FR-14,N-06 N-13,US-05 US-06,TBD (Lab-06),RegistrationService_AcceptsRegistrationWithRequiredFields,planned
+FR-13,N-06,US-04,TBD (Lab-06),EventList_ShowsApprovedUpcomingEventsInOrder,planned (SRS v1.1 - CR-002)
+FR-14,N-06 N-13,US-05 US-06,TBD (Lab-06),RegistrationService_AcceptsRegistrationWithRequiredFields,planned (SRS v1.1 - CR-001)
 FR-15,N-13,-,TBD (Lab-06),RegistrationService_RejectsMissingPhone,gap
-FR-16,N-06,US-07,TBD (Lab-06),RegistrationService_RejectsWhenEventFull,planned
-FR-17,N-06,US-08 US-09,TBD (Lab-06),CancellationPolicy_AllowsCancelBeforeStart,planned
+FR-16,N-06,US-07,TBD (Lab-06),RegistrationService_RejectsWhenEventFull,planned (SRS v1.1 - CR-002)
+FR-17,N-06,US-08 US-09,TBD (Lab-06),CancellationPolicy_AllowsCancelBeforeStart,planned (SRS v1.1 - CR-001)
 FR-18,N-06,US-08,TBD (Lab-06),RegistrationService_ReleasesSeatOnCancel,planned
 FR-19,N-09,US-10 US-11,TBD (Lab-06),ReminderScheduler_SendsAt24hAnd1hBeforeStart,planned
 FR-20,N-14 N-15,US-12 US-14,TBD (Lab-06),CheckInService_AcceptsRegisteredStudentQr,planned
