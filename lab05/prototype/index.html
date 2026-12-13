@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Club Hub prototype</title>
+  <style>
+    section { display: none; max-width: 360px; padding: 1rem;
+              border: 1px solid #999; font-family: sans-serif; }
+    section:target { display: block; }
+    nav { margin-bottom: 1rem; border-bottom: 1px solid #ccc; padding-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+
+  <section id="events">
+    <nav><a href="#my-registrations">My Registrations</a></nav>
+    <h1>Upcoming events</h1>
+    <p><a href="#event-e01">Arduino 101 · Thu 15 Oct 17:00</a></p>
+    <p><a href="#event-e02">Hackathon kickoff · FULL</a></p>
+  </section>
+
+  <section id="event-e01">
+    <nav><a href="#events">← Back to Events</a></nav>
+    <h2>Arduino 101</h2>
+    <p>Thu 15 Oct 17:00 · Room F-201</p>
+    <p>3 places left</p>
+    <a href="#confirm-e01"><button>Register</button></a>
+  </section>
+
+  <section id="confirm-e01">
+    <h2>Registration Confirmed</h2>
+    <p>You are registered for <strong>Arduino 101</strong>.</p>
+    <p><a href="#my-registrations">View My Registrations</a> · <a href="#events">Home</a></p>
+  </section>
+
+  <section id="event-e02">
+    <nav><a href="#events">← Back to Events</a></nav>
+    <h2>Hackathon kickoff</h2>
+    <p><strong>Status: FULL</strong> (0 places left)</p>
+    <p>Would you like to join the waiting list?</p>
+    <a href="#waitlist-confirm"><button>Join Waiting List</button></a>
+  </section>
+
+  <section id="waitlist-confirm">
+    <h2>Added to Waiting List</h2>
+    <p>You are #1 on the waiting list for <strong>Hackathon kickoff</strong>.</p>
+    <a href="#events">Back to Events</a>
+  </section>
+
+  <section id="my-registrations">
+    <nav><a href="#events">← Back to Events</a></nav>
+    <h2>My Registrations</h2>
+    <div>
+      <p><strong>Arduino 101</strong> · Thu 15 Oct 17:00</p>
+      <a href="#events" onclick="alert('Registration cancelled.')"><button>Cancel Registration</button></a>
+    </div>
+  </section>
+
+</body>
+</html>
