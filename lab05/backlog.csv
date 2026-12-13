@@ -1,7 +1,7 @@
 id,title,role,moscow,points,value,sprint,fr_ids,issue
 US-03,Publish an Event,Club Leader,Must,5,5,2,FR-10 FR-11,#4
-US-04,Browse Upcoming Events,Student,Must,3,5,1,FR-13,#5
-US-05,Register for an Open Event,Student,Must,5,5,1,FR-14,#6
+US-04,Browse Upcoming Events (and Waitlist Status),Student,Must,4,5,1,FR-13 FR-16,#5
+US-05,Register for an Open Event (with Cancellation Deadline),Student,Must,6,5,1,FR-14 FR-17,#6
 US-07,Reject Over-Capacity Registration,Student,Must,3,4,1,FR-16,#8
 US-12,Fast Door Check-In,Organiser,Must,5,4,2,FR-20,#10
 US-06,Reject Duplicate Registration,Student,Must,2,3,1,FR-14,#7
