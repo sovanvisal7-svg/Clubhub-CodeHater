@@ -252,7 +252,7 @@ Each functional requirement has a unique ID, priority, source, and verification 
 - Source: Lab 05 requirements – FR-13 / UR-10.
 - Verification: Test.
 
-* **FR-13 (Event List Display):** The system shall display approved upcoming events in chronological order, indicating remaining capacity and explicitly displaying `"FULL · join waiting list"` in the list entry when an event has reached capacity *(Updated in v1.1 per CR-002)*.
+**FR-13** The system shall allow students to view approved event details, including the event name, date, time, location, and registration capacity.
 
 - Priority: Must
 - Source: Lab 05 requirements – UR-05 and UR-06.
@@ -260,7 +260,7 @@ Each functional requirement has a unique ID, priority, source, and verification 
 
 ### Event registration and reminders
 
-* **FR-14 (Event Registration):** The system shall allow an authenticated student to register for an open event with required fields (student ID, name, email, phone) and shall display the event's cancellation deadline on the event detail screen prior to registration *(Updated in v1.1 per CR-001)*.
+**FR-14** The system shall allow students to register for an open event by providing their student ID, name, email address, and phone number.
 
 - Priority: Must
 - Source: Lab 05 requirements – FR-07 / UR-05 / UR-11; Team CodeHater decision.
@@ -272,16 +272,18 @@ Each functional requirement has a unique ID, priority, source, and verification 
 - Source: Team CodeHater phone-number decision.
 - Verification: Test.
 
-* **FR-16 (Full Event & Waiting List):** When an event reaches maximum capacity, the system shall prevent direct registration, advertise waiting list availability in the event list, and allow the student to join the waiting list from the event detail screen *(Updated in v1.1 per CR-002)*.
+**FR-16** The system shall prevent confirmed event registrations from exceeding the event's maximum seat capacity.
 
 - Priority: Must
 - Source: Lab 05 requirements – FR-06 / UR-06.
 - Verification: Test.
 
-* **FR-17 (Cancellation Policy Display & Enforcement):** The system shall allow students to cancel their registration at any time prior to the event start time and shall clearly state this cancellation deadline on the event detail page before confirmation *(Updated in v1.1 per CR-001)*.
+**FR-17** The system shall allow registered students
+to cancel their event registration at least 24 hours
+before the scheduled event start time.
 
 - Priority: Must
-- Source: Lab 05 requirements – FR-08 / UR-05.
+- Source: Team CodeHater business rule.
 - Verification: Test.
 
 **FR-18** The system shall release one available seat when a valid event cancellation is completed.
@@ -290,11 +292,16 @@ Each functional requirement has a unique ID, priority, source, and verification 
 - Source: Lab 05 requirements – FR-09 / UR-05.
 - Verification: Test.
 
-**FR-19** The system shall send event reminders to registered students 24 hours and 1 hour before the event starts.
+**FR-19** The system shall send event reminders
+to registered students 24 hours and 1 hour before
+the event starts through the configured
+notification channel.
+
+The system shall not send reminders to students
+whose registrations have been cancelled.
 
 - Priority: Must
-- Source: Lab 05 requirements – FR-04 / UR-04.
-- Verification: Test.
+- Verification: Notification test.
 
 ### Attendance and reporting
 
@@ -333,6 +340,15 @@ Each functional requirement has a unique ID, priority, source, and verification 
 - Priority: Should
 - Source: Lab 05 requirements – FR-12 / UR-09.
 - Verification: Inspection.
+
+**FR-26** The system shall prevent duplicate
+check-ins and process simultaneous check-in
+requests atomically to ensure attendance records
+remain accurate.
+
+- Priority: Must
+- Source: Team CodeHater business rules.
+- Verification: Concurrent check-in test.
 
 ## 3.3 Usability
 
@@ -378,10 +394,18 @@ Each functional requirement has a unique ID, priority, source, and verification 
 - Source: Lab 02 QAS-04.
 - Verification: Security test.
 
-**NFR-07** The system shall restrict access to student information according to the permissions assigned to each user role.
+**NFR-07** The system shall enforce role-based
+access control for student information.
+
+Administrators may access student ID, full name,
+email address, account status, club memberships,
+and violation count.
+
+Phone numbers shall not be accessible by default
+and shall only be available to specifically
+authorised roles for approved purposes.
 
 - Priority: Must
-- Source: Lab 03 – Student ID, name, email, and membership records.
 - Verification: Access-control test.
 
 **NFR-08** The system shall require students to provide a phone number during registration.
