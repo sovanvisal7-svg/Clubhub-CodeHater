@@ -4,14 +4,16 @@
 
 **Team:** Team CodeHater  
 **Project:** ITC Club Hub  
-**Status:** Draft for peer review
+**Status:** Revised draft for peer review
 
 ## Version history
 
 | Version | Date | Author | Change |
 |---|---|---|---|
-| 0.1 | 2026-12-13 | Team CodeHater | First SRS draft based on project requirements |
-| 1.0 | TBD | Product Owner | Baseline after peer review |
+| 0.1 | 2026-12-13 | Team CodeHater | Initial SRS draft |
+| 0.2 | 2026-12-13 | Team CodeHater | Revised using Lab 02, Lab 03, and classified requirements |
+| 0.3 | 2026-12-13 | Team CodeHater | Updated web-based interface and mandatory phone number |
+| 1.0 | TBD | Team CodeHater | Baseline after peer review |
 
 # 1 Introduction
 
@@ -22,39 +24,44 @@ This Software Requirements Specification (SRS) defines the functional and non-fu
 The document is intended for:
 
 - **Developers:** To understand what the system must do.
-- **Testers:** To verify that the requirements are fulfilled.
-- **Product Owner:** To manage and approve project requirements.
+- **Testers:** To verify that requirements are fulfilled.
+- **Product Owner:** To review and approve project requirements.
 - **Teaching assistants and reviewers:** To evaluate the system requirements.
 
 ## 1.2 Scope
 
-ITC Club Hub is a system designed to help ITC students discover clubs, manage memberships, receive announcements, and participate in club events.
+ITC Club Hub is a web-based system designed to help ITC students discover clubs, manage memberships, receive announcements, and participate in club events through a web browser.
 
 ### In scope
 
 The first release shall support:
 
-1. Viewing and searching available clubs.
-2. Viewing club profiles.
-3. Submitting and managing membership requests.
-4. Publishing and viewing club announcements.
-5. Creating and managing club events.
-6. Registering for and cancelling event participation.
-7. Managing event capacity and waiting lists.
-8. Recording event attendance.
-9. Viewing membership and attendance information.
-10. Generating membership and attendance reports.
+1. Searching and browsing active ITC clubs.
+2. Viewing club profiles and information.
+3. Submitting membership requests.
+4. Managing club memberships.
+5. Publishing and viewing club announcements.
+6. Creating and approving club events.
+7. Registering for and cancelling events.
+8. Managing event capacity.
+9. Sending event reminders.
+10. Recording attendance through QR check-in.
+11. Supporting offline check-in and later synchronization.
+12. Generating membership and attendance reports.
+13. Collecting mandatory student registration information.
+14. Protecting student information according to role permissions.
 
 ### Out of scope
 
 The first release shall not include:
 
 - Online payment processing.
+- University room-booking integration.
 - Student academic record management.
-- Integration with external university databases.
-- A dedicated Android or iOS application.
-- Collection of date of birth or profile photographs.
-- Online social networking or private messaging.
+- Real-time in-app group chat.
+- Collection of student date of birth.
+- Collection of student profile photographs.
+- Dedicated native Android or iOS applications.
 
 ## 1.3 Product overview
 
@@ -62,54 +69,60 @@ The first release shall not include:
 
 | User | Description |
 |---|---|
-| Student | Searches for clubs, joins clubs, views announcements, and registers for events. |
-| Club Organiser | Manages club information, membership requests, announcements, and events. |
-| Club Leader | Assists with club management and views relevant membership and attendance information. |
-| Administrator | Manages system users, permissions, and system-wide information. |
+| Student | Searches for clubs, submits membership requests, views announcements, and registers for events. |
+| Club President | Manages club membership and views relevant membership and attendance information. |
+| Club Organiser | Creates events, manages announcements, and records event attendance. |
+| Administrator | Manages system-wide information, permissions, and event approvals. |
 
 ### Main functions
 
-- **Club management:** Search for clubs and view their information.
-- **Membership management:** Submit, approve, reject, and manage membership requests.
-- **Announcement management:** Publish and view club announcements.
-- **Event management:** Create, update, and view events.
-- **Event registration:** Register for events, cancel registrations, and manage waiting lists.
-- **Attendance management:** Record and view event attendance.
+- **Club discovery:** Search and filter active clubs.
+- **Club profiles:** View club information, mission, schedules, and leader contacts.
+- **Membership management:** Submit and manage membership requests.
+- **Announcements:** Display pinned club announcements.
+- **Event management:** Create events and submit them for administrator approval.
+- **Event registration:** Register for and cancel event participation.
+- **Event reminders:** Send reminders before registered events.
+- **Attendance:** Check in participants using QR codes, including offline check-in.
 - **Reporting:** Generate membership and attendance reports.
 
 ### Limitations
 
-- The system shall be developed using C++20.
-- CMake shall be used as the build system.
+- The frontend shall provide a web-based user interface.
+- The frontend shall support Progressive Web App (PWA) functionality.
+- The backend shall use C++20.
+- REST APIs shall connect the frontend and backend.
 - CSV files shall be used for persistent data storage.
-- The first release shall use a command-line interface (CLI).
-- The system depends on users providing valid information.
+- CMake shall be used as the build system.
+- The C++ HTTP server framework has not yet been selected.
+- Browser-side storage shall support offline check-in.
 - Users can access functions only according to their assigned roles.
 
 ## 1.4 Definitions
 
 | Term | Definition |
 |---|---|
-| Club | An organisation or group that students can join. |
+| Club | An organisation or group that ITC students can join. |
 | Event | An activity organised by a club. |
 | Membership | A student's participation in a club. |
 | Registration | A student's request to participate in an event. |
 | Check-in | The process of recording a participant's attendance. |
-| Waiting list | A list of students waiting for an available event place. |
-| Organiser | A person responsible for managing a club or its events. |
-| Club Leader | A person who assists with managing club activities. |
-| Administrator | A user responsible for system-wide management. |
-| Announcement | Information published by a club for its members. |
-| Student ID | A unique identifier assigned to an ITC student. |
-| CSV | Comma-Separated Values, a file format used to store tabular data. |
+| QR Code | A machine-readable code used to identify an event participant. |
+| PWA | Progressive Web App, a web application that can provide app-like functionality. |
+| REST API | An interface that allows software components to communicate through HTTP. |
+| CSV | Comma-Separated Values, a format used to store tabular data. |
+| Telegram Handle | An optional identifier used to contact a user through Telegram. |
+| Pseudonymisation | Replacing identifying information with another value to reduce direct identification. |
+| Offline Sync | Sending locally stored information to the central system after network reconnection. |
 
 # 2 References
 
 1. Lab 01 – Project introduction and initial requirements.
-2. Lab 02 – Requirements elicitation and quality attribute scenarios.
+2. Lab 02 – Quality attribute scenarios, QAS-01 to QAS-06.
 3. Lab 03 – Data inventory and privacy requirements.
 4. Lab 04 – Process model comparison.
-5. ISO/IEC/IEEE 29148:2018 – Systems and software engineering: Life cycle processes – Requirements engineering.
+5. Lab 05 – Classified requirements, UR-01 to UR-20 and FR-01 to FR-14.
+6. ISO/IEC/IEEE 29148:2018 – Systems and software engineering: Life cycle processes – Requirements engineering.
 
 # 3 Specific requirements
 
@@ -117,285 +130,403 @@ The first release shall not include:
 
 ### 3.1.1 User interface
 
-The first release shall provide a command-line interface (CLI).
+The first release shall provide a web-based user interface accessible through supported web browsers.
 
-The CLI shall provide menus and commands for the following user roles:
+The frontend shall support Progressive Web App (PWA) functionality.
 
-- Student
-- Club Organiser
-- Club Leader
-- Administrator
+The interface shall support:
+
+- Student functions.
+- Club President functions.
+- Club Organiser functions.
+- Administrator functions.
+
+The web interface shall support desktop and mobile devices.
 
 The system shall display confirmation and error messages after user actions.
 
 ### 3.1.2 Software interface
 
-- The system shall be developed using C++20.
-- The project shall use CMake for build configuration.
-- The system shall use CSV files for persistent data storage.
+- The backend shall be developed using C++20.
+- The frontend and backend shall communicate through REST APIs.
+- The project shall use CMake as its build system.
+- CSV files shall be used for persistent data storage.
+- Browser-side storage shall support offline check-in functionality.
 
 ### 3.1.3 Data interface
 
-The system shall store and retrieve the following information using CSV files:
+The system shall store and retrieve:
 
-- User information.
+- Student information.
 - Club information.
 - Membership records.
 - Announcement records.
 - Event information.
-- Event registration records.
+- Registration records.
 - Attendance records.
+- Optional Telegram handles.
 
 The system shall validate data before saving it to persistent storage.
 
-## 3.2 Functions
+## 3.2 Functional requirements
 
 Each functional requirement has a unique ID, priority, source, and verification method.
 
 ### Club management
 
-**FR-01** The system shall allow students to search available clubs by club name.
+**FR-01** The system shall display a searchable list of all active ITC clubs.
 
 - Priority: Must
-- Source: Lab 02 – Club discovery user need.
+- Source: Lab 05 requirements – FR-01 / UR-01.
 - Verification: Test.
 
-**FR-02** The system shall display the name, description, and available information of a selected club.
+**FR-02** The system shall allow students to filter clubs by name, interest category, and meeting day.
 
 - Priority: Must
-- Source: Lab 02 – Club profile user need.
+- Source: Lab 05 requirements – FR-01 / UR-01.
+- Verification: Test.
+
+**FR-03** The system shall display club profiles containing the club name, logo, mission, meeting schedule, past event photos, and leader contact details.
+
+- Priority: Must
+- Source: Lab 05 requirements – FR-02 / UR-02.
 - Verification: Test.
 
 ### Membership management
 
-**FR-03** The system shall allow students to submit a request to join an available club.
+**FR-04** The system shall allow authenticated students to submit membership requests to active clubs.
 
 - Priority: Must
-- Source: Lab 02 – Membership user need.
+- Source: Lab 05 requirements – FR-03 / UR-03.
 - Verification: Test.
 
-**FR-04** The system shall allow authorised club organisers to approve or reject membership requests.
+**FR-05** The system shall allow authorised club organisers to approve or reject membership requests.
 
 - Priority: Must
-- Source: Lab 02 – Membership management user need.
+- Source: Lab 01 and Lab 05 membership requirements.
 - Verification: Test.
 
-**FR-05** The system shall allow students to leave a club they have joined.
+**FR-06** The system shall allow club presidents to mark members as active or inactive.
+
+- Priority: Must
+- Source: Lab 05 requirements – FR-11 / UR-07.
+- Verification: Test.
+
+**FR-07** The system shall allow students to leave a club they have joined.
 
 - Priority: Should
-- Source: Lab 02 – Membership management user need.
+- Source: Initial CodeHater SRS – membership management.
 - Verification: Test.
 
 ### Announcement management
 
-**FR-06** The system shall allow authorised club organisers to create and publish announcements for their clubs.
+**FR-08** The system shall display pinned announcements on the relevant club pages.
 
 - Priority: Must
-- Source: Lab 02 – Announcement user need.
+- Source: Lab 05 requirements – FR-04 / UR-04.
 - Verification: Test.
 
-**FR-07** The system shall allow students to view announcements published by clubs they belong to.
+**FR-09** The system shall allow authorised club organisers to create and publish announcements for their clubs.
 
 - Priority: Must
-- Source: Lab 02 – Announcement user need.
+- Source: Lab 02 QAS-01 and Lab 05 requirements.
 - Verification: Test.
 
 ### Event management
 
-**FR-08** The system shall allow authorised club organisers to create and update club events.
+**FR-10** The system shall allow authorised club organisers to create events containing a title, date, time, location, and maximum seat capacity.
 
 - Priority: Must
-- Source: Lab 02 – Event management user need.
+- Source: Lab 05 requirements – FR-05 / UR-06.
 - Verification: Test.
 
-**FR-09** The system shall allow students to view event details, including the event name, date, location, and registration capacity.
+**FR-11** The system shall save newly created events in a Pending Approval state.
 
 - Priority: Must
-- Source: Lab 02 – Event discovery user need.
+- Source: Lab 05 requirements – FR-13 / UR-10.
 - Verification: Test.
 
-**FR-10** The system shall allow students to register for an event when registration is open and capacity is available.
+**FR-12** The system shall allow administrators to approve or reject events before they become visible to students.
 
 - Priority: Must
-- Source: Lab 02 – Event registration user need.
+- Source: Lab 05 requirements – FR-13 / UR-10.
 - Verification: Test.
 
-**FR-11** The system shall prevent event registrations from exceeding the event's configured maximum capacity.
+**FR-13** The system shall allow students to view approved event details, including the event name, date, time, location, and registration capacity.
 
 - Priority: Must
-- Source: Lab 02 – Event capacity requirement.
+- Source: Lab 05 requirements – UR-05 and UR-06.
 - Verification: Test.
 
-**FR-12** The system shall allow students to cancel their event registrations before the registration deadline.
+### Event registration and reminders
 
-- Priority: Should
-- Source: Lab 02 – Event registration user need.
+**FR-14** The system shall allow students to register for an open event by providing their student ID, name, email address, and phone number.
+
+- Priority: Must
+- Source: Lab 05 requirements – FR-07 / UR-05 / UR-11; Team CodeHater decision.
+- Verification: Test.
+
+**FR-15** The system shall reject event registration when the student has not provided a valid phone number.
+
+- Priority: Must
+- Source: Team CodeHater phone-number decision.
+- Verification: Test.
+
+**FR-16** The system shall prevent confirmed event registrations from exceeding the event's maximum seat capacity.
+
+- Priority: Must
+- Source: Lab 05 requirements – FR-06 / UR-06.
+- Verification: Test.
+
+**FR-17** The system shall allow registered students to cancel their registration before the scheduled event start time.
+
+- Priority: Must
+- Source: Lab 05 requirements – FR-08 / UR-05.
+- Verification: Test.
+
+**FR-18** The system shall release one available seat when a valid event cancellation is completed.
+
+- Priority: Must
+- Source: Lab 05 requirements – FR-09 / UR-05.
+- Verification: Test.
+
+**FR-19** The system shall send event reminders to registered students 24 hours and 1 hour before the event starts.
+
+- Priority: Must
+- Source: Lab 05 requirements – FR-04 / UR-04.
 - Verification: Test.
 
 ### Attendance and reporting
 
-**FR-13** The system shall allow authorised organisers to record and view attendance for their club events.
+**FR-20** The system shall allow authorised organisers to check in registered students using QR codes.
 
 - Priority: Must
-- Source: Lab 02 – Attendance user need.
+- Source: Lab 05 requirements – UR-08.
 - Verification: Test.
 
-**FR-14** The system shall allow authorised organisers to generate membership and attendance reports for their clubs.
+**FR-21** The system shall record QR check-in timestamps locally when the device is offline.
+
+- Priority: Must
+- Source: Lab 05 requirements – FR-14 / UR-08.
+- Verification: Test.
+
+**FR-22** The system shall synchronize locally stored check-in records with the central system after network reconnection.
+
+- Priority: Must
+- Source: Lab 05 requirements – FR-14 / UR-08.
+- Verification: Test.
+
+**FR-23** The system shall allow authorised club presidents to view membership counts and active or inactive member information.
+
+- Priority: Must
+- Source: Lab 05 requirements – FR-11 / UR-07.
+- Verification: Test.
+
+**FR-24** The system shall generate post-event attendance reports comparing registered participants with checked-in participants.
+
+- Priority: Must
+- Source: Lab 05 requirements – FR-12 / UR-09.
+- Verification: Test.
+
+**FR-25** The system shall allow authorised club presidents and administrators to export attendance reports in CSV format.
 
 - Priority: Should
-- Source: Lab 02 – Reporting user need.
-- Verification: Demo.
+- Source: Lab 05 requirements – FR-12 / UR-09.
+- Verification: Inspection.
 
-## 3.3 Usability (interaction capability)
+## 3.3 Usability
 
-**NFR-01** The system shall display a clear confirmation message after a user successfully completes an important operation, including joining a club, registering for an event, or publishing an announcement.
-
-- Priority: Must
-- Source: Lab 02 – Usability scenario.
-- Verification: Test.
-
-**NFR-02** The system shall display an error message identifying the invalid input when a user submits incomplete or invalid information.
+**NFR-01** At least 90% of first-time users shall be able to find a club or an upcoming event within one minute without assistance.
 
 - Priority: Must
-- Source: Lab 02 – Usability scenario.
-- Verification: Test.
-
-**NFR-03** At least 90% of representative test users shall be able to find a specified club using the CLI within one minute during usability testing.
-
-- Priority: Should
-- Source: Lab 02 – Usability scenario.
-- Verification: Test.
+- Source: Lab 02 QAS-03.
+- Verification: Usability test.
 
 ## 3.4 Performance
 
-**NFR-04** The system shall display published announcements within 3 seconds for at least 95% of requests under the agreed normal test load.
+**NFR-02** The system shall display news and announcements within 3 seconds for at least 95% of requests during normal and peak usage.
 
 - Priority: Must
-- Source: Lab 02 – QAS-01 / Performance scenario.
-- Verification: Test.
+- Source: Lab 02 QAS-01.
+- Verification: Performance test.
 
-**NFR-05** The system shall return club search results within 2 seconds for at least 95% of searches under the agreed normal test load.
+**NFR-03** The system shall return club search results within 2 seconds for at least 95% of requests while multiple students are browsing simultaneously.
 
-- Priority: Should
-- Source: Lab 02 – Performance scenario.
-- Verification: Test.
+- Priority: Must
+- Source: Lab 02 QAS-02.
+- Verification: Performance test.
 
 ## 3.5 Reliability
 
-**NFR-06** The system shall achieve at least 99.5% availability during the agreed operating period, excluding planned maintenance.
+**NFR-04** The system shall maintain at least 99.5% uptime during its agreed operating period.
 
 - Priority: Must
-- Source: Lab 02 – QAS-01 / Availability scenario.
-- Verification: Analysis.
+- Source: Lab 02 QAS-01.
+- Verification: Availability analysis.
 
-**NFR-07** The system shall preserve previously saved records when the application is closed and reopened.
+**NFR-05** The system shall preserve previously saved records when the application is closed and reopened.
 
 - Priority: Must
-- Source: Lab 02 – Reliability scenario.
+- Source: Initial CodeHater SRS – persistent data requirement.
 - Verification: Test.
 
 ## 3.6 Security and privacy
 
-The system shall handle personal information according to the data inventory and privacy decisions recorded in Lab 03.
-
-**NFR-08** The system shall restrict access to personal information according to the permissions assigned to each user role.
+**NFR-06** The system shall deny and log 100% of unauthorized attempts to access protected student information.
 
 - Priority: Must
-- Source: Lab 03 – Data inventory and privacy requirements.
+- Source: Lab 02 QAS-04.
+- Verification: Security test.
+
+**NFR-07** The system shall restrict access to student information according to the permissions assigned to each user role.
+
+- Priority: Must
+- Source: Lab 03 – Student ID, name, email, and membership records.
+- Verification: Access-control test.
+
+**NFR-08** The system shall require students to provide a phone number during registration.
+
+- Priority: Must
+- Source: Team CodeHater decision and Lab 05 requirements – UR-11.
 - Verification: Test.
 
-**NFR-09** The system shall require explicit user consent before collecting or storing an optional phone number.
+**NFR-09** The system shall mask the middle digits of phone numbers displayed to organisers.
 
 - Priority: Must
-- Source: Lab 03 – Data inventory and consent requirements.
+- Source: Lab 03 – Phone field and privacy lifecycle.
 - Verification: Test.
 
-**NFR-10** The system shall restrict phone number visibility to authorised organisers and administrators and shall not display the full phone number to unauthorised users.
+**NFR-10** The system shall restrict full phone-number access to authorised emergency-response or administrative use.
 
 - Priority: Must
-- Source: Lab 03 – Data inventory and access permissions.
-- Verification: Test.
+- Source: Lab 03 – Phone lifecycle.
+- Verification: Access-control test.
 
-**NFR-11** The system shall delete optional phone number records within 30 days after the relevant term ends, where the user has not provided renewed consent.
+**NFR-11** The system shall delete phone-number records from active storage and backups within 30 days after the relevant term ends.
 
 - Priority: Must
-- Source: Lab 03 – Data retention requirements.
+- Source: Lab 03 – Phone retention and deletion lifecycle.
 - Verification: Inspection.
 
-**NFR-12** The system shall prevent users from modifying club, membership, event, and attendance records unless their assigned role permits the operation.
+**NFR-12** The system shall restrict optional Telegram handles to authorised students, organisers, and leaders according to their assigned permissions.
+
+- Priority: Should
+- Source: Lab 03 – Telegram handle.
+- Verification: Access-control test.
+
+**NFR-13** The system shall retain raw attendance records for one year and aggregate them after the retention period.
 
 - Priority: Must
-- Source: Lab 03 – Access control requirements.
-- Verification: Test.
+- Source: Lab 03 – Attendance.
+- Verification: Inspection.
 
-### Personal data handling
+**NFR-14** The system shall retain student IDs until graduation, names and emails until account deletion, and club membership records during active enrollment.
 
-| Data field | Purpose | Who can access it | Handling |
-|---|---|---|---|
-| Student ID | Identify students and link records | Authorised users according to their roles | Use only for system-related purposes. |
-| Name | Identify users | Authorised users according to their roles | Do not expose to unauthorised users. |
-| Email | User communication and identification | Authorised users according to their roles | Protect from unauthorised access. |
-| Phone number | Optional contact information | Organisers and administrators, subject to consent | Optional; require consent; apply the agreed retention period. |
-| Membership records | Manage club membership | Students and authorised club staff according to their roles | Restrict access by club and role. |
-| Registration records | Manage event participation | Students and authorised organisers | Restrict access to relevant event information. |
-| Attendance records | Record participation | Authorised organisers and administrators | Use for attendance management and reports. |
+- Priority: Must
+- Source: Lab 03 – Student ID, name, email, and club memberships.
+- Verification: Inspection.
 
-**Privacy rules**
+**NFR-15** The system shall exclude phone numbers and pseudonymise student IDs in exported attendance reports.
 
-1. Phone number collection shall be optional.
-2. The system shall obtain consent before storing a phone number.
-3. Users shall be able to use the system without providing a phone number.
-4. Only authorised organisers and administrators shall be able to access phone numbers.
-5. Personal information shall not be included in reports unless required for the report's purpose and permitted by the user's role.
-6. Personal information shall be retained and deleted according to the Lab 03 data inventory.
+- Priority: Must
+- Source: Lab 03 – CSV export rules.
+- Verification: Export inspection.
 
-## 3.7 Design constraints
+**NFR-16** The system shall prevent application logs from storing student names, email addresses, or phone numbers.
+
+- Priority: Must
+- Source: Lab 03 – Log-file rules.
+- Verification: Log inspection.
+
+**NFR-17** The system shall encrypt backups using AES-256 and automatically purge backups older than 30 days.
+
+- Priority: Must
+- Source: Lab 03 – Backup rules.
+- Verification: Backup inspection.
+
+**NFR-18** The system shall use mock data for testing and shall not import production student database snapshots into test fixtures.
+
+- Priority: Must
+- Source: Lab 03 – Test fixture rules.
+- Verification: Inspection.
+
+**NFR-19** The system shall not collect or store student date of birth or profile photographs.
+
+- Priority: Must
+- Source: Lab 03 – Dropped data fields.
+- Verification: Data inspection.
+
+## 3.7 Modifiability
+
+**NFR-20** Developers shall be able to complete and test a minor feature update within four hours without causing errors in existing functions.
+
+- Priority: Should
+- Source: Lab 02 QAS-05.
+- Verification: Change and regression test.
+
+## 3.8 Portability
+
+**NFR-21** All core functions shall work on the latest two major versions of Chrome, Firefox, Safari, and Edge across supported desktop and mobile devices.
+
+- Priority: Must
+- Source: Lab 02 QAS-06.
+- Verification: Cross-browser and device testing.
+
+## 3.9 Design constraints
 
 | ID | Constraint |
 |---|---|
-| DC-01 | The system shall be developed using C++20. |
-| DC-02 | The project shall use CMake as its build system. |
-| DC-03 | The first release shall use CSV files for persistent data storage. |
-| DC-04 | The first release shall provide a command-line interface. |
-| DC-05 | The implementation shall follow the team's agreed project schedule and development process. |
+| DC-01 | The frontend shall be a web-based application with PWA functionality. |
+| DC-02 | The backend shall use C++20. |
+| DC-03 | CMake shall be used as the build system. |
+| DC-04 | Frontend and backend communication shall use REST APIs. |
+| DC-05 | CSV files shall be used for persistent application data. |
+| DC-06 | Browser-side storage shall support offline check-in functionality. |
+| DC-07 | The system shall use role-based access control. |
+| DC-08 | The C++ HTTP server framework shall be selected during development. |
 
 # 4 Verification
 
-The following table defines how each requirement will be verified.
+Each requirement shall be checked using its listed verification method.
 
 | Requirement ID | Verification method | Expected result |
 |---|---|---|
-| FR-01 | Test | Students can search for clubs by name. |
-| FR-02 | Test | The selected club's information is displayed correctly. |
-| FR-03 | Test | Students can submit membership requests. |
-| FR-04 | Test | Organisers can approve or reject membership requests. |
-| FR-05 | Test | Students can leave a club. |
-| FR-06 | Test | Organisers can publish club announcements. |
-| FR-07 | Test | Students can view announcements from their clubs. |
-| FR-08 | Test | Organisers can create and update events. |
-| FR-09 | Test | Event details are displayed correctly. |
-| FR-10 | Test | Students can register when registration is open and capacity is available. |
-| FR-11 | Test | Event capacity is never exceeded. |
-| FR-12 | Test | Students can cancel registrations before the deadline. |
-| FR-13 | Test | Organisers can record and view event attendance. |
-| FR-14 | Demo | Organisers can generate membership and attendance reports. |
-| NFR-01 | Test | Successful operations display confirmation messages. |
-| NFR-02 | Test | Invalid submissions display clear error messages. |
-| NFR-03 | Test | At least 90% of test users find a specified club within one minute. |
-| NFR-04 | Test | At least 95% of announcement requests complete within 3 seconds. |
-| NFR-05 | Test | At least 95% of club searches complete within 2 seconds. |
-| NFR-06 | Analysis | Availability meets the 99.5% target. |
-| NFR-07 | Test | Saved records remain available after restarting the application. |
-| NFR-08 | Test | Personal information is accessible only to permitted roles. |
-| NFR-09 | Test | A phone number cannot be stored without user consent. |
-| NFR-10 | Test | Unauthorised users cannot view full phone numbers. |
-| NFR-11 | Inspection | Phone number records follow the specified retention and deletion period. |
-| NFR-12 | Test | Users cannot perform operations outside their assigned permissions. |
-| DC-01 | Inspection | Source code is configured for C++20. |
-| DC-02 | Inspection | The project can be configured and built using CMake. |
-| DC-03 | Inspection | Persistent data is stored in CSV files. |
-| DC-04 | Demo | Users can operate the first release through the CLI. |
-| DC-05 | Analysis | The planned implementation fits the agreed project schedule. |
+| FR-01–FR-02 | Test | Students can search and filter active clubs. |
+| FR-03 | Test | Club profile information is displayed correctly. |
+| FR-04 | Test | Students can submit membership requests. |
+| FR-05 | Test | Organisers can approve or reject requests. |
+| FR-06 | Test | Club presidents can change member status. |
+| FR-07 | Test | Students can leave clubs. |
+| FR-08–FR-09 | Test | Announcements can be published and displayed. |
+| FR-10 | Test | Organisers can create events with required information. |
+| FR-11–FR-12 | Test | Events remain hidden until administrator approval. |
+| FR-13 | Test | Students can view approved event details. |
+| FR-14–FR-15 | Test | Registration requires a valid phone number and other required student information. |
+| FR-16 | Test | Confirmed registrations do not exceed event capacity. |
+| FR-17–FR-18 | Test | Valid cancellations release an event seat. |
+| FR-19 | Test | Reminders are sent at the specified times. |
+| FR-20 | Test | Organisers can check in registered students using QR codes. |
+| FR-21–FR-22 | Test | Offline check-ins are saved and synchronized after reconnection. |
+| FR-23 | Test | Club presidents can view permitted membership information. |
+| FR-24–FR-25 | Test | Reports are generated and exported correctly. |
+| NFR-01 | Usability test | At least 90% of first-time users find a club or event within one minute. |
+| NFR-02 | Performance test | 95% of announcement requests complete within 3 seconds. |
+| NFR-03 | Performance test | 95% of club searches complete within 2 seconds. |
+| NFR-04 | Availability analysis | Uptime reaches at least 99.5%. |
+| NFR-05 | Test | Saved records remain available after restarting. |
+| NFR-06–NFR-07 | Security test | Unauthorized access is denied and role permissions are enforced. |
+| NFR-08 | Test | Registration cannot be completed without a phone number. |
+| NFR-09–NFR-10 | Access-control test | Phone numbers are masked and full access is restricted. |
+| NFR-11 | Inspection | Phone records follow the specified deletion period. |
+| NFR-12 | Access-control test | Telegram handles are accessible only to permitted roles. |
+| NFR-13–NFR-14 | Inspection | Attendance and student information follow their retention periods. |
+| NFR-15 | Export inspection | Phone numbers are omitted and student IDs are pseudonymised. |
+| NFR-16 | Log inspection | Logs contain no prohibited personal identifiers. |
+| NFR-17 | Backup inspection | Backups are encrypted and purged after 30 days. |
+| NFR-18–NFR-19 | Inspection | Test data and dropped personal fields follow Lab 03 rules. |
+| NFR-20 | Change and regression test | A minor update is completed and tested within four hours without regression errors. |
+| NFR-21 | Compatibility test | Core functions work on all specified browser versions and device types. |
+| DC-01–DC-08 | Inspection and demonstration | The implementation follows the selected architecture and design constraints. |
 
 # 5 Appendices
 
@@ -403,13 +534,14 @@ The following table defines how each requirement will be verified.
 
 ### Assumptions
 
-1. Users will provide valid information when using the system.
-2. Students will use their assigned student IDs.
-3. Each user will have an assigned role and permissions.
-4. Club organisers will be responsible for maintaining accurate club and event information.
-5. The first release will use CSV files for persistent data storage.
-6. The system will operate in an environment capable of running the compiled C++20 application.
-7. Users who provide optional phone numbers will give consent before the information is stored.
+1. Students have valid ITC accounts.
+2. Administrators are responsible for approving newly created events.
+3. Club presidents and organisers have assigned permissions.
+4. Users may deny browser notification permissions.
+5. Internet access is required for normal online operations.
+6. Offline check-in records shall synchronize when the device reconnects.
+7. Students must provide a valid phone number during registration.
+8. Telegram handles are optional and require user consent.
 
 ### Dependencies
 
@@ -417,7 +549,18 @@ The following table defines how each requirement will be verified.
 2. The project depends on CMake for building.
 3. The system depends on accessible CSV files for persistent data.
 4. The system depends on correct user-role and permission information.
-5. The project depends on the requirements and privacy decisions agreed upon in Labs 01–04.
+5. The system depends on supported browsers and device storage for offline check-in.
+6. The C++ HTTP server framework must be selected during development.
+7. The project depends on the requirements and privacy decisions agreed upon in Labs 01–04.
+
+### Decisions requiring confirmation
+
+| Item | Current position | Action required |
+|---|---|---|
+| Phone number | Mandatory for student registration | Update Lab 03's optional opt-in wording and confirm the approved collection basis. |
+| Full phone access | Emergency or authorised administrative use | Confirm exactly which role can perform emergency lookup. |
+| Web server framework | Undecided | Select a C++ HTTP server framework during development. |
+| Attendance and membership permissions | Role-based | Confirm detailed field-level access rules. |
 
 ## 5.2 Glossary
 
@@ -426,15 +569,16 @@ The following table defines how each requirement will be verified.
 | SRS | Software Requirements Specification |
 | FR | Functional Requirement |
 | NFR | Non-Functional Requirement |
-| CLI | Command-Line Interface |
+| PWA | Progressive Web App |
+| REST API | Representational State Transfer Application Programming Interface |
 | CSV | Comma-Separated Values |
 | C++20 | The C++ programming language standard used by the project |
 | CMake | A tool used to configure and manage the project build process |
 | QAS | Quality Attribute Scenario |
-| Verification | The process of checking whether a requirement has been fulfilled |
+| Verification | Checking whether a requirement has been fulfilled |
 | Baseline | An approved version of a requirements document |
 | Priority | The importance assigned to a requirement |
-| Source | The original need, requirement, or document from which a requirement was derived |
+| Source | The original need or document from which a requirement was derived |
 
 ---
 
