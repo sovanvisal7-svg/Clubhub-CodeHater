@@ -252,7 +252,7 @@ Each functional requirement has a unique ID, priority, source, and verification 
 - Source: Lab 05 requirements – FR-13 / UR-10.
 - Verification: Test.
 
-**FR-13** The system shall allow students to view approved event details, including the event name, date, time, location, and registration capacity.
+* **FR-13 (Event List Display):** The system shall display approved upcoming events in chronological order, indicating remaining capacity and explicitly displaying `"FULL · join waiting list"` in the list entry when an event has reached capacity *(Updated in v1.1 per CR-002)*.
 
 - Priority: Must
 - Source: Lab 05 requirements – UR-05 and UR-06.
@@ -260,7 +260,7 @@ Each functional requirement has a unique ID, priority, source, and verification 
 
 ### Event registration and reminders
 
-**FR-14** The system shall allow students to register for an open event by providing their student ID, name, email address, and phone number.
+* **FR-14 (Event Registration):** The system shall allow an authenticated student to register for an open event with required fields (student ID, name, email, phone) and shall display the event's cancellation deadline on the event detail screen prior to registration *(Updated in v1.1 per CR-001)*.
 
 - Priority: Must
 - Source: Lab 05 requirements – FR-07 / UR-05 / UR-11; Team CodeHater decision.
@@ -272,13 +272,13 @@ Each functional requirement has a unique ID, priority, source, and verification 
 - Source: Team CodeHater phone-number decision.
 - Verification: Test.
 
-**FR-16** The system shall prevent confirmed event registrations from exceeding the event's maximum seat capacity.
+* **FR-16 (Full Event & Waiting List):** When an event reaches maximum capacity, the system shall prevent direct registration, advertise waiting list availability in the event list, and allow the student to join the waiting list from the event detail screen *(Updated in v1.1 per CR-002)*.
 
 - Priority: Must
 - Source: Lab 05 requirements – FR-06 / UR-06.
 - Verification: Test.
 
-**FR-17** The system shall allow registered students to cancel their registration before the scheduled event start time.
+* **FR-17 (Cancellation Policy Display & Enforcement):** The system shall allow students to cancel their registration at any time prior to the event start time and shall clearly state this cancellation deadline on the event detail page before confirmation *(Updated in v1.1 per CR-001)*.
 
 - Priority: Must
 - Source: Lab 05 requirements – FR-08 / UR-05.
