@@ -10,7 +10,7 @@
 
 | Version | Date | Author | Change |
 |---|---|---|---|
-| 0.1 | 2026-12-10 | Team CodeHater | First SRS draft based on project requirements |
+| 0.1 | 2026-12-13 | Team CodeHater | First SRS draft based on project requirements |
 | 1.0 | TBD | Product Owner | Baseline after peer review |
 
 # 1 Introduction
@@ -111,8 +111,6 @@ The first release shall not include:
 4. Lab 04 – Process model comparison.
 5. ISO/IEC/IEEE 29148:2018 – Systems and software engineering: Life cycle processes – Requirements engineering.
 
-*Note: Replace the reference descriptions with the exact filenames used in your team's repository.*
-
 # 3 Specific requirements
 
 ## 3.1 External interfaces
@@ -159,13 +157,13 @@ Each functional requirement has a unique ID, priority, source, and verification 
 **FR-01** The system shall allow students to search available clubs by club name.
 
 - Priority: Must
-- Source: Lab 02 – Club discovery user need (confirm original UR ID).
+- Source: Lab 02 – Club discovery user need.
 - Verification: Test.
 
 **FR-02** The system shall display the name, description, and available information of a selected club.
 
 - Priority: Must
-- Source: Lab 02 – Club profile user need (confirm original UR ID).
+- Source: Lab 02 – Club profile user need.
 - Verification: Test.
 
 ### Membership management
@@ -173,19 +171,19 @@ Each functional requirement has a unique ID, priority, source, and verification 
 **FR-03** The system shall allow students to submit a request to join an available club.
 
 - Priority: Must
-- Source: Lab 02 – Membership user need (confirm original UR ID).
+- Source: Lab 02 – Membership user need.
 - Verification: Test.
 
 **FR-04** The system shall allow authorised club organisers to approve or reject membership requests.
 
 - Priority: Must
-- Source: Lab 02 – Membership management user need (confirm original UR ID).
+- Source: Lab 02 – Membership management user need.
 - Verification: Test.
 
 **FR-05** The system shall allow students to leave a club they have joined.
 
 - Priority: Should
-- Source: Lab 02 – Membership management user need (confirm original UR ID).
+- Source: Lab 02 – Membership management user need.
 - Verification: Test.
 
 ### Announcement management
@@ -193,13 +191,13 @@ Each functional requirement has a unique ID, priority, source, and verification 
 **FR-06** The system shall allow authorised club organisers to create and publish announcements for their clubs.
 
 - Priority: Must
-- Source: Lab 02 – Announcement user need (confirm original UR ID).
+- Source: Lab 02 – Announcement user need.
 - Verification: Test.
 
 **FR-07** The system shall allow students to view announcements published by clubs they belong to.
 
 - Priority: Must
-- Source: Lab 02 – Announcement user need (confirm original UR ID).
+- Source: Lab 02 – Announcement user need.
 - Verification: Test.
 
 ### Event management
@@ -207,31 +205,31 @@ Each functional requirement has a unique ID, priority, source, and verification 
 **FR-08** The system shall allow authorised club organisers to create and update club events.
 
 - Priority: Must
-- Source: Lab 02 – Event management user need (confirm original UR ID).
+- Source: Lab 02 – Event management user need.
 - Verification: Test.
 
 **FR-09** The system shall allow students to view event details, including the event name, date, location, and registration capacity.
 
 - Priority: Must
-- Source: Lab 02 – Event discovery user need (confirm original UR ID).
+- Source: Lab 02 – Event discovery user need.
 - Verification: Test.
 
 **FR-10** The system shall allow students to register for an event when registration is open and capacity is available.
 
 - Priority: Must
-- Source: Lab 02 – Event registration user need (confirm original UR ID).
+- Source: Lab 02 – Event registration user need.
 - Verification: Test.
 
 **FR-11** The system shall prevent event registrations from exceeding the event's configured maximum capacity.
 
 - Priority: Must
-- Source: Lab 02 – Event capacity requirement (confirm original UR ID).
+- Source: Lab 02 – Event capacity requirement.
 - Verification: Test.
 
 **FR-12** The system shall allow students to cancel their event registrations before the registration deadline.
 
 - Priority: Should
-- Source: Lab 02 – Event registration user need (confirm original UR ID).
+- Source: Lab 02 – Event registration user need.
 - Verification: Test.
 
 ### Attendance and reporting
@@ -239,13 +237,13 @@ Each functional requirement has a unique ID, priority, source, and verification 
 **FR-13** The system shall allow authorised organisers to record and view attendance for their club events.
 
 - Priority: Must
-- Source: Lab 02 – Attendance user need (confirm original UR ID).
+- Source: Lab 02 – Attendance user need.
 - Verification: Test.
 
 **FR-14** The system shall allow authorised organisers to generate membership and attendance reports for their clubs.
 
 - Priority: Should
-- Source: Lab 02 – Reporting user need (confirm original UR ID).
+- Source: Lab 02 – Reporting user need.
 - Verification: Demo.
 
 ## 3.3 Usability (interaction capability)
@@ -253,19 +251,19 @@ Each functional requirement has a unique ID, priority, source, and verification 
 **NFR-01** The system shall display a clear confirmation message after a user successfully completes an important operation, including joining a club, registering for an event, or publishing an announcement.
 
 - Priority: Must
-- Source: Lab 02 – Usability scenario (confirm original N ID).
+- Source: Lab 02 – Usability scenario.
 - Verification: Test.
 
 **NFR-02** The system shall display an error message identifying the invalid input when a user submits incomplete or invalid information.
 
 - Priority: Must
-- Source: Lab 02 – Usability scenario (confirm original N ID).
+- Source: Lab 02 – Usability scenario.
 - Verification: Test.
 
 **NFR-03** At least 90% of representative test users shall be able to find a specified club using the CLI within one minute during usability testing.
 
 - Priority: Should
-- Source: Lab 02 – Usability scenario (confirm original N ID).
+- Source: Lab 02 – Usability scenario.
 - Verification: Test.
 
 ## 3.4 Performance
@@ -273,13 +271,13 @@ Each functional requirement has a unique ID, priority, source, and verification 
 **NFR-04** The system shall display published announcements within 3 seconds for at least 95% of requests under the agreed normal test load.
 
 - Priority: Must
-- Source: Lab 02 – QAS-01 / Performance scenario (confirm original N ID).
+- Source: Lab 02 – QAS-01 / Performance scenario.
 - Verification: Test.
 
 **NFR-05** The system shall return club search results within 2 seconds for at least 95% of searches under the agreed normal test load.
 
 - Priority: Should
-- Source: Lab 02 – Performance scenario (confirm original N ID).
+- Source: Lab 02 – Performance scenario.
 - Verification: Test.
 
 ## 3.5 Reliability
@@ -287,13 +285,13 @@ Each functional requirement has a unique ID, priority, source, and verification 
 **NFR-06** The system shall achieve at least 99.5% availability during the agreed operating period, excluding planned maintenance.
 
 - Priority: Must
-- Source: Lab 02 – QAS-01 / Availability scenario (confirm original N ID).
+- Source: Lab 02 – QAS-01 / Availability scenario.
 - Verification: Analysis.
 
 **NFR-07** The system shall preserve previously saved records when the application is closed and reopened.
 
 - Priority: Must
-- Source: Lab 02 – Reliability scenario (confirm original N ID).
+- Source: Lab 02 – Reliability scenario.
 - Verification: Test.
 
 ## 3.6 Security and privacy
@@ -321,7 +319,7 @@ The system shall handle personal information according to the data inventory and
 **NFR-11** The system shall delete optional phone number records within 30 days after the relevant term ends, where the user has not provided renewed consent.
 
 - Priority: Must
-- Source: Lab 03 – Data retention requirements (confirm exact retention rule).
+- Source: Lab 03 – Data retention requirements.
 - Verification: Inspection.
 
 **NFR-12** The system shall prevent users from modifying club, membership, event, and attendance records unless their assigned role permits the operation.
