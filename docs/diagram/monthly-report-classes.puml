@@ -1,0 +1,30 @@
+@startuml
+title Monthly report classes
+class "ClubActivity" as E1 {
+  - clubName: string
+  - events: int
+  - registrations: int
+  - checkIns: int
+  + attendanceRate(): optional<double>
+}
+class "ReportService" as E2 {
+  + monthlyReport(month: year_month): MonthlyReport
+}
+class "MonthlyReport" as E3 {
+  - month: year_month
+}
+interface "RegistrationRepository" as E4 {
+  + findByEvent(eventId: int): vector<Registration>
+}
+interface "EventRepository" as E5 {
+  + findByMonth(month: year_month): vector<Event>
+}
+interface "ClubRepository" as E6 {
+  + findApproved(): vector<Club>
+}
+E2 ..> E5
+E2 ..> E3
+E2 ..> E6
+E3 "1" *-- "0..*" E1
+E2 ..> E4
+@enduml
