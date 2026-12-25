@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Team CodeHater, ITC Club Hub contributors
+
 #include <algorithm>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <string>
+#include <ranges>
 
 #include "clubhub/event.hpp"
 #include "clubhub/event_csv.hpp"
@@ -12,21 +14,27 @@
 namespace {
 
 int listEvents(const std::string& path) {
-    std::ifstream file{path};
+    std::ifstream file(path);
+
     if (!file) {
-        std::cerr << "error: cannot open " << path << '\n';
-        return 2;
+        std::cerr << "Cannot open file: " << path << '\n';
+        return 1;
     }
+
     auto [events, errors] = clubhub::loadEventsCsv(file);
 
     std::ranges::sort(events, {}, &clubhub::Event::start);
 
-    std::size_t idW = 2, titleW = 5, locW = 8;
+    std::size_t idW = 2;
+    std::size_t titleW = 5;
+    std::size_t locW = 8;
+
     for (const auto& e : events) {
-        idW = std::max(idW, e.id().size());
+        idW = std::max(idW, std::to_string(e.id()).size());
         titleW = std::max(titleW, e.title().size());
         locW = std::max(locW, e.location().size());
     }
+
     constexpr int startW = 16;
 
     std::cout << std::left
@@ -35,6 +43,7 @@ int listEvents(const std::string& path) {
               << std::setw(startW) << "START" << "  "
               << std::setw(static_cast<int>(locW)) << "LOCATION" << "  "
               << "CAPACITY" << '\n';
+
     for (const auto& e : events) {
         std::cout << std::left
                   << std::setw(static_cast<int>(idW)) << e.id() << "  "
@@ -46,10 +55,12 @@ int listEvents(const std::string& path) {
     }
 
     std::cout << events.size() << " event(s)\n";
+
     for (const auto& err : errors) {
-        std::cerr << path << ':' << err.line << ": skipped: " << err.message
-                  << '\n';
+        std::cerr << path << ':' << err.line
+                  << ": skipped: " << err.message << '\n';
     }
+
     return errors.empty() ? 0 : 1;
 }
 
@@ -64,10 +75,13 @@ int main(int argc, char* argv[]) {
         printUsage();
         return 2;
     }
+
     const std::string command{argv[1]};
+
     if (command == "list-events") {
-        return listEvents(argc > 2 ? argv[2] : "data/events.csv");
+        return listEvents(argc > 2 ? argv[2] : "tests/data/events.csv");
     }
+
     std::cerr << "unknown command: " << command << '\n';
     printUsage();
     return 2;
