@@ -1,0 +1,32 @@
+{
+  "tests": 4,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "CancellationPolicyTest",
+      "tests": 4,
+      "testsuite": [
+        {
+          "name": "AllowsExactly24HoursBefore",
+          "file": "\/mnt\/d\/Clubhub-CodeHater\/tests\/cancellation_rule_test.cpp",
+          "line": 13
+        },
+        {
+          "name": "RejectsOneSecondTooLate",
+          "file": "\/mnt\/d\/Clubhub-CodeHater\/tests\/cancellation_rule_test.cpp",
+          "line": 17
+        },
+        {
+          "name": "AllowsOneWeekBefore",
+          "file": "\/mnt\/d\/Clubhub-CodeHater\/tests\/cancellation_rule_test.cpp",
+          "line": 21
+        },
+        {
+          "name": "RejectsAfterStart",
+          "file": "\/mnt\/d\/Clubhub-CodeHater\/tests\/cancellation_rule_test.cpp",
+          "line": 25
+        }
+      ]
+    }
+  ]
+}
