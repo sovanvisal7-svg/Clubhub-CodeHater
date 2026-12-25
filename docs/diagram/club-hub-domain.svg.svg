@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 820" width="1320" height="820" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #121417; }
+      .card { fill: #1b1f24; stroke: #cfd6df; stroke-width: 1.5; }
+      .divider { stroke: #cfd6df; stroke-width: 1.2; }
+      .title { fill: #f3f6fa; font-size: 20px; font-weight: 700; }
+      .cls-name { fill: #ffffff; font-size: 15px; font-weight: 700; }
+      .stereo { fill: #c69cf5; font-size: 12px; font-style: italic; }
+      .member { fill: #e6edf3; font-size: 12.5px; font-family: "JetBrains Mono", Consolas, monospace; }
+      .line { stroke: #cfd6df; stroke-width: 1.6; fill: none; }
+      .dashed { stroke: #9fb0c2; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; }
+      .mult { fill: #f3f6fa; font-size: 12px; font-weight: 600; }
+      .label { fill: #9fb0c2; font-size: 12px; font-style: italic; }
+    </style>
+    <marker id="depArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5" fill="none" stroke="#9fb0c2" stroke-width="1.5" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1320" height="820" />
+  <text class="title" x="36" y="42">Club Hub domain classes</text>
+
+  <rect class="card" x="40" y="90" width="270" height="215" rx="4" />
+  <text class="cls-name" x="175" y="116" text-anchor="middle">Club</text>
+  <line class="divider" x1="40" y1="128" x2="310" y2="128" />
+  <text class="member" x="52" y="149">- id: int</text>
+  <text class="member" x="52" y="169">- name: string</text>
+  <text class="member" x="52" y="189">- status: ClubStatus</text>
+  <line class="divider" x1="40" y1="205" x2="310" y2="205" />
+  <text class="member" x="52" y="226">+ approve(): void</text>
+  <text class="member" x="52" y="246">+ publish(e: Event): void</text>
+
+  <rect class="card" x="40" y="410" width="270" height="145" rx="4" />
+  <text class="stereo" x="175" y="432" text-anchor="middle">«enumeration»</text>
+  <text class="cls-name" x="175" y="452" text-anchor="middle">ClubStatus</text>
+  <line class="divider" x1="40" y1="464" x2="310" y2="464" />
+  <text class="member" x="52" y="486">Pending</text>
+  <text class="member" x="52" y="506">Approved</text>
+  <text class="member" x="52" y="526">Rejected</text>
+
+  <rect class="card" x="420" y="90" width="320" height="235" rx="4" />
+  <text class="cls-name" x="580" y="116" text-anchor="middle">Event</text>
+  <line class="divider" x1="420" y1="128" x2="740" y2="128" />
+  <text class="member" x="432" y="149">- id: int</text>
+  <text class="member" x="432" y="169">- title: string</text>
+  <text class="member" x="432" y="189">- start: sys_seconds</text>
+  <text class="member" x="432" y="209">- location: string</text>
+  <text class="member" x="432" y="229">- capacity: int</text>
+  <text class="member" x="432" y="249">- description: string</text>
+  <line class="divider" x1="420" y1="265" x2="740" y2="265" />
+  <text class="member" x="432" y="288">+ isInPast(now: sys_seconds): bool</text>
+
+  <rect class="card" x="870" y="90" width="330" height="175" rx="4" />
+  <text class="cls-name" x="1035" y="116" text-anchor="middle">Student</text>
+  <line class="divider" x1="870" y1="128" x2="1200" y2="128" />
+  <text class="member" x="882" y="149">- studentId: string</text>
+  <text class="member" x="882" y="169">- name: string</text>
+  <text class="member" x="882" y="189">- email: string</text>
+  <text class="member" x="882" y="209">- phone: string [0..1]</text>
+  <line class="divider" x1="870" y1="228" x2="1200" y2="228" />
+
+  <rect class="card" x="560" y="425" width="440" height="185" rx="4" />
+  <text class="cls-name" x="780" y="451" text-anchor="middle">Registration</text>
+  <line class="divider" x1="560" y1="463" x2="1000" y2="463" />
+  <text class="member" x="572" y="484">- id: int</text>
+  <text class="member" x="572" y="504">- status: RegistrationStatus</text>
+  <text class="member" x="572" y="524">- registeredAt: sys_seconds</text>
+  <line class="divider" x1="560" y1="540" x2="1000" y2="540" />
+  <text class="member" x="572" y="562">+ cancel(now: sys_seconds, eventStart: sys_seconds): void</text>
+  <text class="member" x="572" y="582">+ checkIn(): void</text>
+
+  <rect class="card" x="645" y="655" width="270" height="145" rx="4" />
+  <text class="stereo" x="780" y="677" text-anchor="middle">«enumeration»</text>
+  <text class="cls-name" x="780" y="697" text-anchor="middle">RegistrationStatus</text>
+  <line class="divider" x1="645" y1="709" x2="915" y2="709" />
+  <text class="member" x="657" y="731">Registered</text>
+  <text class="member" x="657" y="751">Cancelled</text>
+  <text class="member" x="657" y="771">CheckedIn</text>
+  <text class="member" x="657" y="791">Waitlisted</text>
+
+  <polygon points="310,180 322,174 334,180 322,186" fill="#cfd6df" />
+  <line class="line" x1="334" y1="180" x2="420" y2="180" />
+  <text class="mult" x="342" y="170">1</text>
+  <text class="mult" x="388" y="170">0..*</text>
+  <text class="label" x="352" y="200">publishes</text>
+
+  <line class="dashed" x1="175" y1="305" x2="175" y2="408" marker-end="url(#depArrow)" />
+  <text class="label" x="186" y="362">uses</text>
+
+  <line class="line" x1="630" y1="325" x2="700" y2="425" />
+  <text class="mult" x="612" y="346">1</text>
+  <text class="mult" x="698" y="415">0..*</text>
+  <text class="label" x="682" y="370">has</text>
+
+  <line class="line" x1="985" y1="265" x2="865" y2="425" />
+  <text class="mult" x="995" y="286">1</text>
+  <text class="mult" x="875" y="416">0..*</text>
+  <text class="label" x="935" y="352">submits</text>
+
+  <line class="dashed" x1="780" y1="610" x2="780" y2="653" marker-end="url(#depArrow)" />
+  <text class="label" x="792" y="636">uses</text>
+</svg>
