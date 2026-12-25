@@ -1,5 +1,0 @@
-if(EXISTS "/mnt/d/Clubhub-CodeHater/build-linux/csv_smoke_test_544fbfec_tests.cmake")
-  include("/mnt/d/Clubhub-CodeHater/build-linux/csv_smoke_test_544fbfec_tests.cmake")
-else()
-  add_test(csv_smoke_test_NOT_BUILT csv_smoke_test_NOT_BUILT)
-endif()

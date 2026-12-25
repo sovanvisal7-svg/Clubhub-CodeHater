@@ -1,5 +1,0 @@
-if(EXISTS "/mnt/d/Clubhub-CodeHater/build-linux/ConsoleOutputTest_e3b0c442_tests.cmake")
-  include("/mnt/d/Clubhub-CodeHater/build-linux/ConsoleOutputTest_e3b0c442_tests.cmake")
-else()
-  add_test(ConsoleOutputTest_NOT_BUILT ConsoleOutputTest_NOT_BUILT)
-endif()

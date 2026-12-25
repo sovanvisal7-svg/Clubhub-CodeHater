@@ -1,5 +1,0 @@
-if(EXISTS "/mnt/d/Clubhub-CodeHater/build-linux/cancellation_rule_test_e3b0c442_tests.cmake")
-  include("/mnt/d/Clubhub-CodeHater/build-linux/cancellation_rule_test_e3b0c442_tests.cmake")
-else()
-  add_test(cancellation_rule_test_NOT_BUILT cancellation_rule_test_NOT_BUILT)
-endif()
