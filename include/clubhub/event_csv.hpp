@@ -1,9 +1,7 @@
-
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Team CodeHater, ITC Club Hub contributors
-
+// include/clubhub/event_csv.hpp
 #pragma once
-
 #include <istream>
 #include <string>
 #include <vector>
@@ -22,9 +20,8 @@ struct EventLoadResult {
     std::vector<CsvError> errors;
 };
 
-// Supports:
-// id,title,start,location,capacity
-// id,title,start,location,capacity,description
+// Reads "id,title,start,location,capacity" rows after one header line.
+// A bad row goes to errors; the good rows are still returned.
 EventLoadResult loadEventsCsv(std::istream& in);
 
 } // namespace clubhub

@@ -11,13 +11,11 @@ include(FetchContent)
 # Core Library
 # =====================================
 
-add_library(clubhub_core
-    src/event.cpp
+add_library(clubhub_core 
+    src/event.cpp 
     src/event_csv.cpp
     src/Student.cpp
     src/ConsoleOutput.cpp
-    src/club.cpp
-    src/registration.cpp
 )
 
 target_include_directories(clubhub_core PUBLIC include)
