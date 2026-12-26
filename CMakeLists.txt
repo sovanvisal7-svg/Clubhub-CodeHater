@@ -18,6 +18,7 @@ add_library(clubhub_core
     src/ConsoleOutput.cpp
     src/club.cpp
     src/registration.cpp
+    src/registration_rules.cpp
 )
 
 target_include_directories(clubhub_core PUBLIC include)
@@ -44,7 +45,7 @@ target_link_libraries(clubhub PRIVATE clubhub_core)
 
 FetchContent_Declare(
     googletest
-    URL https://github.com/google/googletest/archive/refs/tags/v1.17.0.zip
+    URL https://github.com
     DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 
@@ -52,7 +53,7 @@ set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 
 FetchContent_Declare(
     rapidcsv
-    GIT_REPOSITORY https://github.com/d99kris/rapidcsv.git
+    GIT_REPOSITORY https://github.com
     GIT_TAG v9.07
     GIT_SHALLOW TRUE
 )
@@ -96,6 +97,7 @@ gtest_discover_tests(
     csv_smoke_test
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
 )
+
 add_executable(cancellation_rule_test
     tests/cancellation_rule_test.cpp
 )
@@ -108,3 +110,20 @@ target_link_libraries(
 )
 
 gtest_discover_tests(cancellation_rule_test)
+
+# =====================================
+# Lab 06: Registration State Machine Tests
+# =====================================
+
+add_executable(registration_rules_test
+    tests/registration_rules_test.cpp
+)
+
+target_link_libraries(
+    registration_rules_test
+    PRIVATE
+    clubhub_core
+    GTest::gtest_main
+)
+
+gtest_discover_tests(registration_rules_test)
