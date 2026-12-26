@@ -45,9 +45,8 @@ target_link_libraries(clubhub PRIVATE clubhub_core)
 
 FetchContent_Declare(
     googletest
-    GIT_REPOSITORY https://github.com
-    GIT_TAG v1.17.0
-    GIT_SHALLOW TRUE
+    URL https://github.com/google/googletest/archive/refs/tags/v1.17.0.zip
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
