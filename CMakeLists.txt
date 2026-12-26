@@ -127,9 +127,3 @@ target_link_libraries(
 )
 
 gtest_discover_tests(registration_rules_test)
-FetchContent_Declare(
-    googletest
-    GIT_REPOSITORY https://github.com
-    GIT_TAG v1.17.0
-    GIT_SHALLOW TRUE
-)
