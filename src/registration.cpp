@@ -1,4 +1,5 @@
 #include "clubhub/registration.hpp"
+#include "clubhub/registration_rules.hpp"
 
 #include <utility>
 
@@ -21,24 +22,15 @@ Registration::Registration(int id,
 
 void Registration::cancel(std::chrono::sys_seconds now,
                           std::chrono::sys_seconds eventStart) {
-    if (status_ != RegistrationStatus::Registered &&
-        status_ != RegistrationStatus::Waitlisted) {
-        throw RegistrationError("Registration cannot be cancelled.");
+    if (eventStart - now < std::chrono::hours(24)) {
+        throw RegistrationError("Cannot cancel less than 24 hours before start.");
     }
 
-    if (now >= eventStart) {
-        throw RegistrationError("Registration cannot be cancelled after the event starts.");
-    }
-
-    status_ = RegistrationStatus::Cancelled;
+    status_ = next(status_, Trigger::Cancel);
 }
 
 void Registration::checkIn() {
-    if (status_ != RegistrationStatus::Registered) {
-        throw RegistrationError("Only registered students can check in.");
-    }
-
-    status_ = RegistrationStatus::CheckedIn;
+    status_ = next(status_, Trigger::CheckIn);
 }
 
 } // namespace clubhub
