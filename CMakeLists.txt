@@ -45,15 +45,16 @@ target_link_libraries(clubhub PRIVATE clubhub_core)
 
 FetchContent_Declare(
     googletest
-    URL https://github.com
-    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+    GIT_REPOSITORY https://github.com
+    GIT_TAG v1.17.0
+    GIT_SHALLOW TRUE
 )
 
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 
 FetchContent_Declare(
     rapidcsv
-    GIT_REPOSITORY https://github.com
+    GIT_REPOSITORY https://github.com/d99kris/rapidcsv.git
     GIT_TAG v9.07
     GIT_SHALLOW TRUE
 )
